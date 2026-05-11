@@ -1,0 +1,331 @@
+# Plataforma Digital AB Mauri
+
+Analise de Projeto - Arquitetura de Software  
+AB Mauri Brasil | Clube do Padeiro - Plataforma Digital  
+Maio de 2026
+
+## Contexto
+
+A AB Mauri Brasil e subsidiaria do grupo Associated British Foods (ABF) e atua como fornecedora de ingredientes para panificacao e confeitaria no Brasil. A empresa possui marcas como Fleischmann, Mauri, Aromaferm e Sohovos, atendendo os segmentos Industrial, Food Service e Consumo.
+
+O projeto propoe a evolucao digital do relacionamento com padeiros, confeiteiros, clientes industriais e representantes comerciais por meio de uma plataforma de e-commerce omnichannel integrada a pedidos, estoque, logistica, pagamentos, fiscal e fidelidade.
+
+## Problema
+
+O mercado brasileiro possui mais de 70 mil padarias e movimenta cerca de R$ 50 bilhoes por ano. Apesar da forca da AB Mauri no fornecimento de ingredientes, o modelo atual de venda e 100% indireto, mediado por distribuidores e representantes.
+
+Esse modelo gera uma cadeia longa, opaca e cara:
+
+- o cliente final tem menos controle sobre preco, prazo e rastreio;
+- a AB Mauri perde dados de comportamento de compra e demanda;
+- as margens sao comprimidas por intermediarios;
+- nao ha canal digital proprio para compra direta de produtos.
+
+## Oportunidade
+
+Criar um e-commerce B2B/B2C que permita ao cliente comprar diretamente da AB Mauri, com:
+
+- catalogo completo de fermentos, melhoradores, misturas, recheios e ovos pasteurizados;
+- pedidos com entrega rastreavel;
+- multiplos meios de pagamento;
+- programa de fidelidade;
+- dados de compra e demanda para apoiar decisoes comerciais, logisticas e de produto.
+
+## Tema do Projeto
+
+**E-Commerce B2B/B2C - Venda Direta de Ingredientes AB Mauri**
+
+Desenvolvimento de uma plataforma omnichannel, web e mobile, para venda direta de ingredientes de panificacao e confeitaria a padeiros, confeiteiros e consumidores finais, com gestao integrada de pedidos, estoque, logistica, pagamentos e fidelidade.
+
+## Aprendizados Esperados
+
+O projeto busca validar:
+
+- comportamento de compra online do padeiro;
+- disposicao do publico para compra direta do fabricante;
+- modelo logistico viavel;
+- elasticidade de preco;
+- eficacia de cashback e pontos no aumento de recorrencia;
+- integracoes criticas com ERP, estoque, preco e nota fiscal;
+- perfil digital do usuario, incluindo preferencia por mobile ou desktop.
+
+## Perguntas-Chave
+
+### Negocio
+
+- A AB Mauri vendera diretamente ou usara o e-commerce como vitrine com fechamento via distribuidor?
+- Qual sera o modelo de precificacao online?
+- Como mitigar conflito de canal com distribuidores?
+- Quais SKUs estarao disponiveis?
+- Como sera a politica de frete?
+- Havera pagamento a prazo para clientes B2B?
+- O marketplace sera exclusivo AB Mauri ou incluira outras marcas ABF?
+- Como sera feito o calculo tributario por regiao?
+
+### Tecnicas
+
+- Como integrar catalogo, estoque e preco em tempo real com SAP?
+- Qual gateway suportara PIX, cartao, boleto e credito B2B?
+- Como garantir NF-e automatica?
+- O projeto exige Elasticsearch desde o inicio?
+- Qual estrategia de cache evita baixa performance sem expor dados desatualizados?
+- Como lidar com multiplos centros de distribuicao no calculo de frete?
+
+### Usuario
+
+- O cliente compra como CNPJ ou CPF?
+- Qual volume minimo torna a logistica viavel?
+- O cliente aceita prazo de 2 a 5 dias uteis?
+- Como o cliente descobrira o canal digital?
+- O cliente prefere recompra por historico ou exploracao de novos produtos?
+
+## Principais Riscos
+
+| Risco | Severidade | Descricao |
+| --- | --- | --- |
+| Conflito de canal | Critico | Distribuidores podem reagir negativamente ao canal direto. |
+| Inviabilidade logistica | Alto | Produtos refrigerados podem exigir cadeia fria cara para pedidos unitarios. |
+| Integracao ERP/NF-e | Alto | SAP, estoque e emissao fiscal automatica podem atrasar o lancamento. |
+| Inadimplencia B2B | Medio | Venda a prazo sem analise robusta pode gerar perdas financeiras. |
+| Baixa adocao | Medio | Padeiros podem preferir manter relacao com distribuidores locais. |
+| Seguranca e fraude | Medio | Cadastro falso, fraude de pedido e chargebacks exigem antifraude. |
+| Conformidade tributaria | Medio | Vendas interestaduais exigem calculo correto de ICMS, IPI e PIS/COFINS. |
+| Escalabilidade sazonal | Baixo/Medio | Natal, Pascoa e Dia das Maes podem gerar picos de demanda. |
+
+## Plano de Aprendizado
+
+### Sprint 1 - Descoberta de Usuario
+
+- Entrevistar 30 padeiros e confeiteiros de portes diferentes.
+- Realizar pesquisa quantitativa com mais de 300 padeiros.
+- Mapear a cadeia atual: distribuidor, representante e padeiro.
+- Analisar concorrentes e benchmarks de e-commerce B2B.
+
+### Sprint 2 - Descoberta Tecnica
+
+- Levantar APIs disponiveis no ERP.
+- Avaliar VTEX, Shopify Plus e Magento.
+- Simular custo logistico por CEP.
+- Avaliar gateways como PagSeguro, Adyen e Cielo.
+- Analisar tributacao por UF.
+
+### Sprint 3 - Validacao de Conceito
+
+- Criar prototipo navegavel no Figma.
+- Testar usabilidade com 10 padeiros.
+- Realizar workshop com distribuidores.
+- Fazer PoC de integracao com ERP para catalogo.
+
+## Plano de Reducao de Riscos
+
+- **Conflito de canal:** iniciar com modelo hibrido, usando o e-commerce como canal de pedido e distribuidores como fulfillment regional.
+- **Logistica:** comecar com produtos de temperatura ambiente e deixar refrigerados para fase 2.
+- **ERP:** usar catalogo semi-estatico via planilha/CSV na fase inicial.
+- **NF-e:** iniciar com emissao manual pelo backoffice e automatizar na fase 2.
+- **Inadimplencia:** liberar credito a prazo apenas para CNPJ aprovado.
+- **Adocao:** oferecer desconto na primeira compra, QR Code em embalagens e apoio dos representantes.
+- **Fraude:** integrar antifraude, validacao de CNPJ e limite de credito por perfil.
+- **Tributario:** iniciar por Sao Paulo e expandir gradualmente.
+- **Escalabilidade:** usar cloud com auto-scaling, CDN e testes de carga.
+
+## Partes Interessadas
+
+- Diretoria Comercial e Marketing AB Mauri;
+- TI/Tecnologia AB Mauri;
+- Supply Chain/Logistica;
+- Fiscal/Juridico;
+- distribuidores e representantes;
+- padeiros e confeiteiros;
+- clientes industriais;
+- gateways de pagamento;
+- operadores logisticos.
+
+## Usuarios
+
+- **Padeiro artesanal / pequeno produtor:** compra recorrente, usa principalmente celular, sensivel a preco, frete e prazo.
+- **Confeiteiro profissional:** busca ingredientes especificos, valoriza marca e qualidade.
+- **Gerente de panificadora industrial:** compra em volume, precisa de nota fiscal, credito e relatorios.
+- **Representante comercial AB Mauri:** tira pedidos em campo, consulta catalogo e acompanha entregas.
+- **Administrador:** gerencia catalogo, precos, promocoes, usuarios, pedidos e relatorios.
+
+## Objetivos dos Usuarios
+
+1. Comprar ingredientes sem depender de ligacao para representante ou distribuidor.
+2. Comparar variacoes de produto.
+3. Repor estoque com base no historico de compras.
+4. Pagar com PIX, boleto, cartao ou credito B2B.
+5. Receber pedidos com prazo previsivel e rastreio.
+6. Emitir nota fiscal automaticamente.
+7. Acumular pontos e trocar por descontos ou brindes.
+
+## Arquitetura Proposta
+
+A arquitetura inicial e orientada a eventos, baseada em Domain-Driven Design e microsservicos por dominio.
+
+### Canais
+
+- **Web App - React PWA:** e-commerce acessado via navegador, com suporte a instalacao no celular.
+- **Mobile App - React Native:** aplicativo iOS/Android para recompra rapida, notificacoes e leitura de produto.
+- **App Representante - React Native:** ferramenta para representantes tirarem pedidos em nome de clientes.
+
+### Entrada e Distribuicao
+
+- **CDN - CloudFront:** distribuicao de imagens, CSS e JavaScript.
+- **API Gateway - Kong / AWS API Gateway:** autenticacao, rate limiting e roteamento para servicos internos.
+
+### Servicos de Dominio
+
+- **Catalog Service:** produtos, variacoes, preco, estoque e sincronizacao com busca.
+- **Order Service:** carrinho, validacao de estoque, frete, criacao e ciclo de vida do pedido.
+- **Payment Service:** PIX, cartao, boleto, credito B2B e descontos de fidelidade.
+- **User Service:** cadastro, CPF/CNPJ, enderecos, perfis e limite de credito.
+- **Loyalty Service:** pontos, campanhas, validade e resgate.
+- **Tax / NF-e Service:** calculo tributario, emissao de NF-e e DANFE.
+- **Notification Service:** e-mail, SMS, push e campanhas segmentadas.
+
+### Dados e Integracoes
+
+- **PostgreSQL:** dados transacionais criticos.
+- **Redis:** cache, sessao e carrinho temporario.
+- **Elasticsearch:** busca de catalogo, autocomplete e filtros.
+- **Message Broker - Kafka / SQS:** comunicacao assincrona entre servicos.
+- **Data Warehouse - BigQuery / Redshift:** analytics e inteligencia comercial.
+- **ERP - SAP via ACL:** estoque e precos, isolados por Anti-Corruption Layer.
+- **SEFAZ:** transmissao e validacao da NF-e.
+- **Cielo:** processamento de pagamentos.
+- **Jadlog / Correios:** cotacao de frete, etiqueta e rastreamento.
+
+## Requisitos Importantes
+
+| ID | Requisito |
+| --- | --- |
+| REQ-01 | LCP da pagina de produto inferior a 2s em conexao 4G. |
+| REQ-02 | Disponibilidade de 99,999%. |
+| REQ-03 | Conformidade com LGPD e PCI-DSS. |
+| REQ-04 | Emissao e transmissao de NF-e em ate 5 minutos apos pagamento aprovado. |
+| REQ-05 | Estoque near real-time na fase 1 e real-time na fase 2. |
+| REQ-06 | Checkout em no maximo 4 etapas, com recompra em ate 2 cliques. |
+| REQ-07 | Perfis B2C, B2B pequeno, B2B industrial, representante e admin com permissoes granulares. |
+| REQ-08 | Calculo de entrega em tempo real por CEP, com bloqueio de produtos refrigerados fora da cobertura homologada. |
+
+## Padroes Arquiteturais
+
+- **API Gateway Pattern:** ponto unico para autenticacao, roteamento e rate limiting.
+- **DDD / Bounded Contexts:** Catalogo, Pedido, Pagamento, Fiscal, Logistica, Fidelidade e Identidade.
+- **Event-Driven / Pub-Sub:** eventos de pedido para NF-e, logistica e notificacoes.
+- **CQRS:** leitura de catalogo em Elasticsearch e escrita transacional em PostgreSQL.
+- **Anti-Corruption Layer:** isolamento do SAP legado.
+- **Cache-Aside:** Redis com TTL e invalidacao explicita.
+- **Saga Pattern:** coordenacao distribuida de pedido, pagamento, estoque, NF-e e logistica.
+- **Circuit Breaker:** protecao contra falhas em ERP, NF-e e servicos externos.
+- **Idempotencia:** protecao contra pagamento duplicado em retentativas.
+
+## Metamodelo
+
+O metamodelo e uma arquitetura orientada a eventos com base em DDD. Cada contexto mantem seu proprio banco de dados e se comunica por eventos de dominio, como:
+
+- `OrderPlaced`
+- `PaymentApproved`
+- `InvoiceIssued`
+- `ShipmentDispatched`
+
+A fronteira externa e o API Gateway. A comunicacao interna assincrona passa pelo Message Broker.
+
+## C4
+
+### Nivel 1 - Contexto
+
+Sistema central: **Plataforma Digital AB Mauri**
+
+Usuarios:
+
+- padeiro/confeiteiro;
+- usuario industrial;
+- admin AB Mauri;
+- representante comercial.
+
+Sistemas externos:
+
+- ERP AB Mauri;
+- gateway de pagamento;
+- servico de e-mail/SMS.
+
+### Nivel 2 - Container
+
+- Mobile App;
+- Web App;
+- API Gateway;
+- Auth Service;
+- Content Service;
+- Loyalty Service;
+- Order Service;
+- Notification Service;
+- PostgreSQL;
+- Redis;
+- Data Lake;
+- CDN;
+- ACL/Middleware.
+
+### Nivel 3 - Componente
+
+Zoom no **Content Service**:
+
+- Recipe Controller;
+- Video Controller;
+- Search Engine;
+- CMS Adapter;
+- Media Processor;
+- Content Repository;
+- Event Publisher;
+- Cache Manager.
+
+## Decisoes e Discussoes
+
+### VTEX vs. Solucao Custom
+
+VTEX reduz time-to-market e possui recursos prontos para B2B, NF-e e logistica. Uma solucao custom oferece maior controle, mas aumenta custo e risco inicial. A proposta e avaliar VTEX para fase 1 e migrar para custom se o volume justificar.
+
+### Canal Direto vs. Modelo Hibrido
+
+O modelo hibrido reduz conflito com distribuidores: a AB Mauri captura dados e relacionamento digital, enquanto o distribuidor regional participa da entrega e mantem parte da margem.
+
+### Estoque em Tempo Real
+
+Integracao real-time com ERP e tecnicamente custosa. A fase inicial aceita atualizacao a cada 30 minutos, evoluindo para tempo real conforme a operacao amadurecer.
+
+## Decisoes Dificeis
+
+- Definir pedido minimo viavel.
+- Estabelecer politica de devolucao para alimentos e pereciveis.
+- Ajustar precificacao online sem gerar conflito com distribuidores.
+
+## Decisoes Tomadas sob Incerteza
+
+- Gateway de pagamento escolhido sem dados reais do mix de pagamento.
+- SLA logistico definido sem historico de pedidos online.
+- Escopo inicial definido por hipotese.
+- Microsservicos adotados antes de validacao de volume transacional.
+
+## Pontos Sem Retorno
+
+- escolha da plataforma de e-commerce;
+- modelo de dados de pedido e fidelidade;
+- contrato com operadores logisticos;
+- comunicacao do modelo de relacionamento com distribuidores.
+
+## Validacao C4
+
+O projeto atende aos principais itens do checklist C4:
+
+- titulos claros;
+- legendas presentes;
+- notacao consistente;
+- relacionamentos com direcao e rotulo;
+- tecnologia indicada nos containers;
+- limites de sistema explicitos;
+- usuarios humanos e sistemas externos identificados;
+- nivel de detalhe adequado por audiencia.
+
+## Video de Apresentacao
+
+https://www.youtube.com/watch?v=WXJkDYWU07E
